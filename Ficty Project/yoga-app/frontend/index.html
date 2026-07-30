@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZenFlow – Yoga y meditación para principiantes. Encuentra tu equilibrio interior con rutinas guiadas, clases online y meditación." />
+  <title>ZenFlow – Yoga & Meditación para Principiantes</title>
+
+  <!-- Google Fonts: Playfair Display para títulos, Nunito para cuerpo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       NAVBAR — navegación fija con scroll behavior
+       ===================================================================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo" aria-label="ZenFlow inicio">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">ZenFlow</span>
+      </a>
+
+      <!-- Botón hamburger para mobile -->
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+
+      <!-- Links de navegación -->
+      <ul class="nav-menu" id="navMenu" role="list">
+        <li><a href="#hero"      class="nav-link" data-section="hero">Inicio</a></li>
+        <li><a href="#routine"   class="nav-link" data-section="routine">Rutina</a></li>
+        <li><a href="#services"  class="nav-link" data-section="services">Servicios</a></li>
+        <li><a href="#breathing" class="nav-link" data-section="breathing">Respiración</a></li>
+        <li><a href="#contact"   class="nav-link" data-section="contact">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       HERO SECTION — imagen de fondo con partículas y llamada a la acción
+       ===================================================================== -->
+  <section class="hero" id="hero" aria-label="Sección principal">
+    <!-- Canvas para partículas flotantes (animado desde animations.js) -->
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Bienvenida a tu práctica</p>
+      <h1 class="hero-title">Encuentra tu <em>equilibrio</em> interior</h1>
+      <p class="hero-subtitle">
+        Yoga y meditación guiada para principiantes.<br/>
+        Respira, muévete y reconéctate contigo misma.
+      </p>
+      <div class="hero-actions">
+        <a href="#routine" class="btn btn-primary">Comenzar rutina</a>
+        <a href="#services" class="btn btn-secondary">Ver servicios</a>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-dot"></span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN RUTINA DE ESTIRAMIENTOS
+       ===================================================================== -->
+  <section class="section" id="routine" aria-labelledby="routine-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Tu práctica diaria</p>
+        <h2 class="section-title" id="routine-title">Rutina de Estiramientos</h2>
+        <p class="section-subtitle">
+          8 posturas cuidadosamente seleccionadas para principiantes.
+          Tómate tu tiempo y escucha a tu cuerpo.
+        </p>
+      </div>
+
+      <!-- Indicador de carga mientras se obtienen datos del backend -->
+      <div class="loading-spinner" id="routineLoading" aria-live="polite" aria-label="Cargando rutina">
+        <div class="spinner"></div>
+        <p>Cargando tu rutina…</p>
+      </div>
+
+      <!-- Mensaje de error si el backend no responde -->
+      <div class="error-message" id="routineError" hidden>
+        <p>⚠️ No se pudo cargar la rutina. Mostrando datos de ejemplo.</p>
+      </div>
+
+      <!-- Metadata de la rutina (nombre, duración total) -->
+      <div class="routine-meta" id="routineMeta" hidden>
+        <span class="meta-badge" id="routineName"></span>
+        <span class="meta-badge" id="routineDuration"></span>
+        <span class="meta-badge" id="routineLevel"></span>
+      </div>
+
+      <!-- Controles de navegación de la rutina -->
+      <div class="routine-controls" id="routineControls" hidden aria-label="Controles de rutina">
+        <button class="btn btn-outline" id="prevExercise" aria-label="Ejercicio anterior">← Anterior</button>
+        <span class="exercise-counter" id="exerciseCounter">1 / 8</span>
+        <button class="btn btn-outline" id="nextExercise" aria-label="Siguiente ejercicio">Siguiente →</button>
+      </div>
+
+      <!-- Vista del ejercicio actual con Canvas de animación -->
+      <div class="exercise-spotlight" id="exerciseSpotlight" hidden>
+        <div class="spotlight-canvas-wrap">
+          <canvas id="poseCanvas" width="300" height="300" aria-label="Animación de la postura"></canvas>
+        </div>
+        <div class="spotlight-info">
+          <h3 class="spotlight-name" id="spotlightName">Mountain Pose</h3>
+          <p class="spotlight-desc" id="spotlightDesc"></p>
+          <ul class="spotlight-benefits" id="spotlightBenefits"></ul>
+          <div class="timer-wrap">
+            <div class="timer-ring" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <circle class="timer-track" cx="50" cy="50" r="42"/>
+                <circle class="timer-fill" id="timerFill" cx="50" cy="50" r="42"/>
+              </svg>
+              <span class="timer-text" id="timerText">30s</span>
+            </div>
+            <button class="btn btn-primary" id="startTimer">▶ Iniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de tarjetas de todos los ejercicios -->
+      <div class="exercises-grid" id="exercisesGrid" role="list" aria-label="Lista de ejercicios"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN DE RESPIRACIÓN / BREATHING EXERCISE
+       ===================================================================== -->
+  <section class="section section-alt" id="breathing" aria-labelledby="breathing-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Momento de calma</p>
+        <h2 class="section-title" id="breathing-title">Ejercicio de Respiración</h2>
+        <p class="section-subtitle">Respira con el ritmo del círculo. Inhala 4 segundos, exhala 4 segundos.</p>
+      </div>
+      <div class="breathing-center">
+        <canvas id="breathCanvas" width="320" height="320" aria-label="Animación de respiración guiada"></canvas>
+        <div class="breath-instruction" id="breathInstruction" aria-live="polite">Presiona para comenzar</div>
+        <button class="btn btn-primary" id="breathBtn">Comenzar respiración</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN SERVICIOS
+       ===================================================================== -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Lo que ofrecemos</p>
+        <h2 class="section-title" id="services-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">
+          Desde clases online en vivo hasta retiros de fin de semana,
+          tenemos una opción perfecta para tu camino.
+        </p>
+      </div>
+
+      <!-- Filtros de modalidad -->
+      <div class="filter-bar" role="group" aria-label="Filtrar servicios por modalidad">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="online">Online</button>
+        <button class="filter-btn" data-filter="presencial">Presencial</button>
+        <button class="filter-btn" data-filter="híbrido">Híbrido</button>
+      </div>
+
+      <!-- Indicador de carga -->
+      <div class="loading-spinner" id="servicesLoading" aria-live="polite" aria-label="Cargando servicios">
+        <div class="spinner"></div>
+        <p>Cargando servicios…</p>
+      </div>
+
+      <!-- Grid de tarjetas de servicios (poblado por services.js) -->
+      <div class="services-grid" id="servicesGrid" role="list" aria-label="Lista de servicios"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN GALERÍA / INSPIRACIÓN
+       ===================================================================== -->
+  <section class="section section-alt" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Inspírate</p>
+        <h2 class="section-title" id="gallery-title">Tu espacio sagrado</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-item--large">
+          <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=800&auto=format&fit=crop"
+               alt="Persona meditando en postura de loto" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format&fit=crop"
+               alt="Práctica de meditación al amanecer" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&auto=format&fit=crop"
+               alt="Mat de yoga enrollado sobre suelo de madera" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&auto=format&fit=crop"
+               alt="Persona practicando mindfulness en la naturaleza" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&auto=format&fit=crop"
+               alt="Ejercicio de respiración y pranayama" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN CONTACTO
+       ===================================================================== -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Hablemos</p>
+        <h2 class="section-title" id="contact-title">Contáctanos</h2>
+        <p class="section-subtitle">¿Tienes preguntas sobre nuestros servicios o quieres unirte a una clase de prueba gratuita?</p>
+      </div>
+      <div class="contact-wrap">
+        <form class="contact-form" id="contactForm" novalidate aria-label="Formulario de contacto">
+          <div class="form-group">
+            <label for="contactName">Nombre</label>
+            <input type="text" id="contactName" name="name" placeholder="Tu nombre" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" placeholder="tu@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Mensaje</label>
+            <textarea id="contactMessage" name="message" rows="5" placeholder="¿En qué podemos ayudarte?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Enviar mensaje 🌿</button>
+          <p class="form-success" id="formSuccess" hidden aria-live="polite">¡Gracias! Te contactaremos pronto. 🌸</p>
+        </form>
+
+        <div class="contact-info">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Ubicación</strong>
+              <p>Ciudad de México, CDMX</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p>hola@zenflow.mx</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📱</span>
+            <div>
+              <strong>WhatsApp</strong>
+              <p>+52 55 1234 5678</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <div>
+              <strong>Horario</strong>
+              <p>Lun – Vie: 7am – 9pm<br/>Sáb – Dom: 8am – 6pm</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo" aria-label="ZenFlow inicio">
+            <span class="logo-icon">🌿</span>
+            <span class="logo-text">ZenFlow</span>
+          </a>
+          <p>Tu camino hacia la paz interior comienza aquí. Yoga accesible para todos los cuerpos y mentes.</p>
+        </div>
+
+        <!-- Links rápidos -->
+        <nav class="footer-nav" aria-label="Links rápidos">
+          <h3>Explorar</h3>
+          <ul>
+            <li><a href="#routine">Rutina</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#breathing">Respiración</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Servicios -->
+        <div class="footer-services">
+          <h3>Servicios</h3>
+          <ul>
+            <li>Clases Online en Vivo</li>
+            <li>Meditación Guiada</li>
+            <li>Yoga para Principiantes</li>
+            <li>Retiros de Fin de Semana</li>
+          </ul>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="footer-social">
+          <h3>Síguenos</h3>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram de ZenFlow">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook de ZenFlow">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube de ZenFlow">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok de ZenFlow">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 ZenFlow Yoga. Hecho con 🌿 y mucho amor.</p>
+        <p>
+          <a href="#">Política de privacidad</a> ·
+          <a href="#">Términos de uso</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPTS — cargados al final para no bloquear el render
+       ===================================================================== -->
+  <script src="js/animations.js"></script>
+  <script src="js/stretching.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
